@@ -1,0 +1,13 @@
+<h2>Lista de Estudiantes</h2>
+
+{% if estudiantes %}
+    <ul>
+        {% for estudiante in estudiantes %}
+            <li>{{ estudiante.nombre }} - {{ estudiante.edad }} años - {{ estudiante.correo }}</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No hay estudiantes registrados.</p>
+{% endif %}
+
+<a href="{% url 'crear_estudiante' %}">Registrar Estudiante</a>
